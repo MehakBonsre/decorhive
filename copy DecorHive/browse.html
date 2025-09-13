@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecorHub - Browse</title>
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body {line-height:1.6;}
+
+    /* ====== NAVBAR ====== */
+    nav {
+      display: flex;justify-content: center;align-items: center;
+      background:#0d1b2a;color:white;height:70px;padding:0 40px;
+      position:sticky;top:0;z-index:1000;
+    }
+    nav .logo {
+      position:absolute;left:20px;font-size:22px;font-weight:bold;color:#f4a261;
+    }
+    nav ul {display:flex;list-style:none;}
+    nav ul li {margin:0 15px;}
+    nav ul li a {color:white;text-decoration:none;font-size:16px;}
+    nav ul li a:hover,nav ul li a.active {color:#f4a261;}
+    nav .actions {position:absolute;right:20px;display:flex;align-items:center;gap:15px;}
+    nav button {
+      background:#f4a261;border:none;padding:8px 16px;color:white;
+      border-radius:5px;cursor:pointer;font-size:14px;
+    }
+    nav button:hover {background:#e76f51;}
+    .cart-count {
+      background:red;color:white;font-size:12px;border-radius:50%;padding:2px 6px;
+      position:relative;top:-10px;right:10px;
+    }
+
+  /* ====== HEADER ====== */
+header {
+  background: url("vvvvimage.png") no-repeat center center/cover;
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(13,27,42,0.8), rgba(244,162,97,0.6));
+  backdrop-filter: blur(4px);
+}
+
+header h1,
+header p {
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  color: #f4a261;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+}
+
+header p {
+  font-size: 20px;
+  max-width: 600px;
+  margin: auto;
+  color: #fff;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.4);
+}
+
+/* ====== PRODUCT GRID ====== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 60px 40px;
+  background: linear-gradient(to right, #0d1b2a, #1b263b);
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(244,162,97,0.4);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 15px 0 5px;
+  font-size: 20px;
+  color: #f4a261;
+}
+
+.card p {
+  margin-bottom: 10px;
+  color: #eee;
+}
+
+.card button {
+  background: #f4a261;
+  border: none;
+  padding: 10px 20px;
+  margin-bottom: 15px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card button:hover {
+  background: #e76f51;
+  transform: scale(1.05);
+}
+
+
+    /* ====== MODAL ====== */
+    .modal {
+      display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.6);justify-content:center;align-items:center;
+      z-index:2000;
+    }
+    .modal-content {
+      background:white;padding:20px;border-radius:10px;text-align:center;
+      width:300px;animation:pop 0.3s ease-in-out;
+    }
+    .modal-content h3 {margin-bottom:10px;}
+    .modal-content button {
+      background:#f4a261;color:white;border:none;padding:8px 16px;
+      margin-top:15px;border-radius:5px;cursor:pointer;
+    }
+    @keyframes pop {from{transform:scale(0.8);opacity:0;} to{transform:scale(1);opacity:1;}}
+
+    /* ====== FOOTER ====== */
+    footer {background:#0d1b2a;color:white;text-align:center;padding:20px;margin-top:20px;}
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav>
+    <div class="logo">DecorHub</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="browse.html" class="active">Browse</a></li>
+      <li><a href="vendors.html">Vendors</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="actions">
+      <span id="cartIcon">🛒 <span class="cart-count" id="cartCount">0</span></span>
+      <a href="signin.html"><button id="signinBtn">Sign In</button></a>
+
+    </div>
+  </nav>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <h1>Browse Collection</h1>
+    <p>Find the perfect décor pieces for your home or event</p>
+  </header>
+
+  <!-- ====== PRODUCT GRID ====== -->
+  <section class="grid">
+    <div class="card" data-item="Modern Lamp" data-price="499">
+      <img src="https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?fm=jpg&q=60&w=3000" alt="Lamp">
+      <h3>Modern Lamp</h3>
+      <p>₹499 / month</p>
+      <button>Rent Now</button>
+    </div>
+    <div class="card" data-item="Designer Chair" data-price="799">
+      <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="Chair">
+      <h3>Designer Chair</h3>
+      <p>₹799 / month</p>
+      <button>Rent Now</button>
+    </div>
+    <div class="card" data-item="Classic Table" data-price="999">
+      <img src="https://plus.unsplash.com/premium_photo-1680098058374-e580a9dbaeef?fm=jpg&q=60&w=3000" alt="Table">
+      <h3>Classic Table</h3>
+      <p>₹999 / month</p>
+      <button>Rent Now</button>
+    </div>
+    <div class="card" data-item="Luxury Sofa" data-price="1499">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" alt="Sofa">
+      <h3>Luxury Sofa</h3>
+      <p>₹1499 / month</p>
+      <button>Rent Now</button>
+    </div>
+  </section>
+
+  <!-- ====== MODAL ====== -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h3 id="modalTitle">Item Added!</h3>
+      <p id="modalMsg"></p>
+      <button onclick="closeModal()">OK</button>
+    </div>
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <p>© 2025 DecorHub. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ====== ADVANCED JS ====== -->
+  <script>
+    const signinBtn = document.getElementById("signinBtn");
+    const cartCount = document.getElementById("cartCount");
+    const modal = document.getElementById("modal");
+    const modalMsg = document.getElementById("modalMsg");
+
+    // Restore saved data
+    let user = localStorage.getItem("decorUser") || null;
+    let cart = JSON.parse(localStorage.getItem("decorCart")) || [];
+
+    // Update UI if logged in
+    if(user){
+      signinBtn.textContent = user;
+    }
+    cartCount.textContent = cart.length;
+
+    // Sign In simulation
+    signinBtn.addEventListener("click", () => {
+      if(!user){
+        const name = prompt("Enter your name to Sign In:");
+        if(name){
+          user = name;
+          localStorage.setItem("decorUser", user);
+          signinBtn.textContent = user;
+          alert(`Welcome, ${user}!`);
+        }
+      } else {
+        alert(`Hello ${user}, this is your profile!`);
+      }
+    });
+
+    // Rent Now buttons
+    document.querySelectorAll(".card button").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const card = e.target.closest(".card");
+        const item = card.dataset.item;
+        const price = card.dataset.price;
+
+        cart.push({item, price});
+        localStorage.setItem("decorCart", JSON.stringify(cart));
+        cartCount.textContent = cart.length;
+
+        // Show modal
+        modalMsg.textContent = `${item} (₹${price}/month) has been added to your cart.`;
+        modal.style.display = "flex";
+      });
+    });
+
+    // Close modal
+    function closeModal(){
+      modal.style.display = "none";
+    }
+    window.closeModal = closeModal;
+
+    // Close modal on outside click
+    window.addEventListener("click",(e)=>{
+      if(e.target===modal) closeModal();
+    });
+  </script>
+
+</body>
+</html>

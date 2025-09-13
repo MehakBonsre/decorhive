@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DecorHub - Vendors</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin:0;
+      padding:0;
+      background: linear-gradient(135deg, #0d1b2a, #1b263b);
+      color:#fff;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: rgba(13,27,42,0.75);
+      backdrop-filter: blur(10px);
+      color:white;
+      height:70px;
+      padding:0 40px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.15);
+    }
+    nav .logo {
+      position:absolute;
+      left:20px;
+      font-size:22px;
+      font-weight:bold;
+      color:#f4a261;
+    }
+    nav ul {
+      display:flex;
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+    nav ul li { margin:0 15px; }
+    nav ul li a {
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      transition:color 0.3s, text-shadow 0.3s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color:#f4a261;
+      text-shadow:0 0 6px rgba(244,162,97,0.7);
+    }
+    nav button {
+      position:absolute;
+      right:20px;
+      background:linear-gradient(135deg,#f4a261,#e76f51);
+      border:none;
+      padding:8px 16px;
+      color:#0d1b2a;
+      border-radius:20px;
+      cursor:pointer;
+      font-size:14px;
+      transition:all 0.3s;
+      box-shadow:0 3px 8px rgba(0,0,0,0.25);
+    }
+    nav button:hover {
+      background:linear-gradient(135deg,#e76f51,#f4a261);
+      color:#fff;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background:url('pic.jpg') center/cover no-repeat;
+      text-align:center;
+      padding:140px 20px;
+      position:relative;
+    }
+    .hero::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:rgba(13,27,42,0.7);
+    }
+    .hero .overlay {
+      position:relative;
+      z-index:1;
+      display:inline-block;
+      padding:40px 30px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(10px);
+      box-shadow:0 4px 15px rgba(0,0,0,0.4);
+    }
+    .hero h1 {
+      font-size:42px;
+      margin-bottom:10px;
+      color:#f4a261;
+      text-shadow:0 0 8px rgba(0,0,0,0.8);
+    }
+    .hero p {
+      font-size:18px;
+      color:#fff;
+      text-shadow:0 0 5px rgba(0,0,0,0.6);
+    }
+
+    /* ===== FILTERS ===== */
+    .filters {
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      padding:15px;
+      margin:30px auto;
+      width:80%;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    }
+    .filters input, .filters select {
+      padding:10px;
+      border:1px solid rgba(255,255,255,0.2);
+      border-radius:8px;
+      background:rgba(255,255,255,0.1);
+      color:#c38888;
+    }
+    .filters input::placeholder { color:#ddd; }
+    .filters button {
+      background:linear-gradient(135deg,#f4a261,#e76f51);
+      color:#0d1b2a;
+      border:none;
+      border-radius:8px;
+      padding:10px 16px;
+      cursor:pointer;
+      transition:all 0.3s;
+    }
+    .filters button:hover {
+      background:linear-gradient(135deg,#e76f51,#f4a261);
+      color:#ffffff;
+    }
+
+    /* ===== VENDOR CARDS ===== */
+    .vendors { width:90%; margin:30px auto; }
+    .vendors h2 { margin-bottom:20px; color:#f4a261; }
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+    .card {
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+      border-radius:15px;
+      overflow:hidden;
+      transition:transform 0.3s, box-shadow 0.3s;
+      box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    }
+    .card:hover {
+      transform:translateY(-6px);
+      box-shadow:0 8px 25px rgba(0,0,0,0.4);
+    }
+    .card img { width:100%; height:180px; object-fit:cover; }
+    .card .content { padding:15px; }
+    .card h3 { margin:0 0 8px; color:#fff; }
+    .card p { font-size:14px; color:#ddd; margin-bottom:8px; }
+    .card button {
+      background:linear-gradient(135deg,#f4a261,#e76f51);
+      color:#0d1b2a;
+      padding:8px 12px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      transition:all 0.3s;
+    }
+    .card button:hover {
+      background:linear-gradient(135deg,#e76f51,#f4a261);
+      color:#fff;
+    }
+
+    /* ===== FORM ===== */
+    .form-section {
+      width:80%;
+      margin:50px auto;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    }
+    .form-section h2 { margin-bottom:15px; color:#f4a261; }
+    .form-section p { color:#ddd; margin-bottom:20px; }
+    .form-section form {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+    .form-section form input,
+    .form-section form textarea,
+    .form-section form select {
+      width:100%;
+      padding:10px;
+      border:1px solid rgba(255,255,255,0.2);
+      border-radius:8px;
+      background:rgba(255,255,255,0.1);
+      color:#fff;
+    }
+    .form-section form input::placeholder,
+    .form-section form textarea::placeholder {
+      color:#ccc;
+    }
+    .form-section form textarea {
+      grid-column:span 2; resize:none;
+    }
+    .form-section form button {
+      grid-column:span 2;
+      background:linear-gradient(135deg,#f4a261,#e76f51);
+      border:none;
+      padding:12px;
+      font-size:16px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:all 0.3s;
+      color:#0d1b2a;
+    }
+    .form-section form button:hover {
+      background:linear-gradient(135deg,#e76f51,#f4a261);
+      color:#fff;
+    }
+    .success-msg {
+      color:#90ee90;
+      font-weight:bold;
+      margin-top:10px;
+      display:none;
+      grid-column:span 2;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">DecorHub</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="browse.html">Browse</a></li>
+      <li><a href="vendors.html" class="active">Vendors</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <a href="signin.html"><button>Sign In</button></a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="overlay">
+      <h1>Partner with DecorHub</h1>
+      <p>List your décor inventory, reach clients, and manage bookings easily.</p>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <input type="text" id="search" placeholder="Search vendors...">
+    <select id="category">
+      <option value="all">All Categories</option>
+      <option value="Chairs">Chairs</option>
+      <option value="Tables">Tables</option>
+      <option value="Sofas">Sofas</option>
+      <option value="Lighting">Lighting</option>
+      <option value="Chandeliers">Chandeliers</option>
+    </select>
+    <button onclick="clearFilters()">Clear Filters</button>
+  </div>
+
+  <!-- VENDORS -->
+  <section class="vendors">
+    <h2>Featured Vendors</h2>
+    <div class="grid" id="vendorGrid"></div>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-section">
+    <h2>Apply as a Vendor</h2>
+    <p>Fill out the form and our team will get in touch within 24-48 hours.</p>
+    <form id="vendorForm">
+      <input type="text" placeholder="Business Name" required>
+      <input type="text" placeholder="Contact Person" required>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="Phone" required>
+      <input type="text" placeholder="City" required>
+      <input type="url" placeholder="Website / Instagram (optional)">
+      <textarea placeholder="Short Description" rows="4"></textarea>
+      <input type="text" placeholder="Starting Price (₹)">
+      <input type="file" accept="image/*,application/pdf">
+      <button type="submit">Submit</button>
+      <p class="success-msg" id="successMsg">✅ Form submitted successfully!</p>
+    </form>
+  </section>
+
+  <script>
+    const vendors = [
+      {name:"Elegant Decorators", city:"Mumbai", categories:["Chairs","Tables"], desc:"Premium banquet chairs, tables, linens & setup crews.", img:"download.jpeg"},
+      {name:"LightWorks Studio", city:"Delhi", categories:["Lighting","Chandeliers"], desc:"Fairy lights, chandeliers & on-site lighting setup.", img:"download1.jpeg"},
+      {name:"SofaRent Luxe", city:"Bengaluru", categories:["Sofas"], desc:"Velvet lounges & modular sofas with delivery service.", img:"images.jpeg"},
+      {name:"TableTops Pro", city:"Pune", categories:["Tables"], desc:"Designer dining tables & centerpieces for weddings.", img:"background4.jpg"}
+    ];
+
+    const vendorGrid = document.getElementById("vendorGrid");
+    const searchInput = document.getElementById("search");
+    const categorySelect = document.getElementById("category");
+
+    function renderVendors(list) {
+      vendorGrid.innerHTML = "";
+      if(list.length === 0){
+        vendorGrid.innerHTML = "<p>No vendors found.</p>";
+        return;
+      }
+      list.forEach(v => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${v.img}">
+          <div class="content">
+            <h3>${v.name}</h3>
+            <p>${v.city} - ${v.categories.join(", ")}</p>
+            <p>${v.desc}</p>
+            <button onclick="alert('Contacting ${v.name}...')">Contact</button>
+          </div>
+        `;
+        vendorGrid.appendChild(card);
+      });
+    }
+
+    function filterVendors(){
+      const search = searchInput.value.toLowerCase();
+      const category = categorySelect.value;
+      const filtered = vendors.filter(v => {
+        const matchesSearch = v.name.toLowerCase().includes(search) || v.desc.toLowerCase().includes(search);
+        const matchesCategory = (category === "all") || v.categories.includes(category);
+        return matchesSearch && matchesCategory;
+      });
+      renderVendors(filtered);
+    }
+
+    function clearFilters(){
+      searchInput.value = "";
+      categorySelect.value = "all";
+      renderVendors(vendors);
+    }
+
+    searchInput.addEventListener("input", filterVendors);
+    categorySelect.addEventListener("change", filterVendors);
+
+    renderVendors(vendors);
+
+    const vendorForm = document.getElementById("vendorForm");
+    const successMsg = document.getElementById("successMsg");
+    vendorForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      const email = vendorForm.querySelector("input[type='email']").value;
+      if(!email.includes("@")){
+        alert("Please enter a valid email!");
+        return;
+      }
+      successMsg.style.display = "block";
+      vendorForm.reset();
+      setTimeout(() => { successMsg.style.display = "none"; }, 3000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecorHub - Rental Hub</title>
+  <style>
+    /* ====== BASIC STYLES ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    body {
+      line-height: 1.6;
+      background: linear-gradient(135deg, #0d1b2a, #1b263b);
+      color: #fff;
+      overflow-x: hidden;+
+    }
+
+    /* ====== NAVBAR ====== */
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(13,27,42,0.8);
+      backdrop-filter: blur(10px);
+      color: white;
+      height: 70px;
+      padding: 0 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    nav .logo {
+      position: absolute;
+      left: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #f4a261;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    nav ul li {
+      margin: 0 15px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    nav ul li a:hover {
+      color: #f4a261;
+    }
+    nav button {
+      position: absolute;
+      right: 20px;
+      background: linear-gradient(135deg, #f4a261, #e76f51);
+      border: none;
+      padding: 8px 16px;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    nav button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #e76f51, #f4a261);
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      background: url('pic2.jpg') no-repeat center center/cover;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero h1, .hero p, .hero button {
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 56px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #f4a261, #e76f51);
+      background-clip: text;  
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: slideDown 1.5s ease-out;
+    }
+    .hero p {
+      font-size: 22px;
+      margin-bottom: 30px;
+      color: #eee;
+      animation: slideUp 1.5s ease-out;
+    }
+    .hero button {
+      background: linear-gradient(135deg, #f4a261, #e76f51);
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+    .hero button:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    /* Animations */
+    @keyframes slideDown { from {transform:translateY(-50px); opacity:0;} to {transform:translateY(0); opacity:1;} }
+    @keyframes slideUp { from {transform:translateY(50px); opacity:0;} to {transform:translateY(0); opacity:1;} }
+
+    /* ====== SEARCH BAR ====== */
+    .search {
+      text-align: center;
+      margin: -40px auto 60px auto;
+    }
+    .search input {
+      width: 50%;
+      padding: 14px;
+      border-radius: 30px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+    .search input::placeholder {
+      color: #ddd;
+    }
+
+    /* ====== FEATURED CAROUSEL ====== */
+    .carousel {
+      position: relative;
+      max-width: 900px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+    }
+    .slides {
+      display: flex;
+      transition: transform 1s ease;
+    }
+    .slides img {
+      width: 900px;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    /* ====== WHY CHOOSE US ====== */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .features div {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 15px;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .features div:hover {
+      transform: translateY(-8px);
+    }
+    .features h3 {
+      margin-bottom: 12px;
+      color: #f4a261;
+    }
+
+    /* ====== TESTIMONIALS ====== */
+    .testimonials {
+      padding: 60px 40px;
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(8px);
+    }
+    .testimonials h2 {
+      color: #f4a261;
+      margin-bottom: 20px;
+    }
+    .testimonial {
+      display: none;
+      font-style: italic;
+      max-width: 700px;
+      margin: auto;
+      color: #ddd;
+    }
+    .testimonial.active {
+      display: block;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: rgba(13,27,42,0.9);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav>
+    <div class="logo">DecorHub</div>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="browse.html">Browse</a></li>
+      <li><a href="vendors.html">Vendors</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <a href="signin.html"><button>Sign In</button></a>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero">
+    <h1>Rent. Style. Return. Repeat.</h1>
+    <p>Discover premium décor for your home and events — without the hassle of ownership.</p>
+    <button id="exploreBtn">Explore Collection</button>
+  </section>
+
+  <!-- ====== SEARCH BAR ====== -->
+  <div class="search">
+    <input type="text" placeholder="Search for sofas, lights, tables...">
+  </div>
+
+  <!-- ====== FEATURED CAROUSEL ====== -->
+  <div class="carousel">
+    <div class="slides" id="slides">
+      <img src="hero1.jpg" alt="Decor 1">
+      <img src="hero2.jpg" alt="Decor 2">
+      <img src="hero3.jpg" alt="Decor 3">
+      <img src="hero4.jpg" alt="Decor 4">
+      <img src="hero5.jpg" alt="Decor 5">
+      <img src="hero6.jpg" alt="Decor 6">
+      <img src="hero7.jpg" alt="Decor 7">
+      <img src="hero8.jpg" alt="Decor 8">
+      <img src="hero9.jpg" alt="Decor 9">
+      <img src="hero10.jpg" alt="Decor 10">
+      <img src="hero11.jpg" alt="Decor 11">
+      <img src="hero12.jpg" alt="Decor 12">
+      <img src="hero13.jpg" alt="Decor 13">
+      <img src="hero14.jpg" alt="Decor 14">
+    </div>
+  </div>
+
+  <!-- ====== WHY CHOOSE US ====== -->
+  <section class="features">
+    <div>
+      <h3>Affordable</h3>
+      <p>Get premium décor at rental prices that suit your budget.</p>
+    </div>
+    <div>
+      <h3>Premium Quality</h3>
+      <p>Every product is handpicked and quality checked.</p>
+    </div>
+    <div>
+      <h3>Easy Returns</h3>
+      <p>Return items hassle-free after your event or use.</p>
+    </div>
+    <div>
+      <h3>Fast Delivery</h3>
+      <p>Quick and reliable doorstep delivery across cities.</p>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <p class="testimonial active">“DecorHub made my wedding beautiful without spending a fortune!”</p>
+    <p class="testimonial">“I love the convenience — stylish décor for my living room in minutes.”</p>
+    <p class="testimonial">“Great service and easy returns. Highly recommended!”</p>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <p>© 2025 DecorHub. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ====== JAVASCRIPT ====== -->
+  <script>
+    // Explore Button
+    document.getElementById("exploreBtn").addEventListener("click", () => {
+      window.location.href = "browse.html";
+    });
+
+    // Carousel Auto Slide
+    const slides = document.getElementById("slides");
+    let index = 0;
+    setInterval(() => {
+      index = (index + 1) % 3;
+      slides.style.transform = `translateX(${-900 * index}px)`;
+    }, 3000);
+
+    // Testimonials Auto Rotate
+    const testimonials = document.querySelectorAll(".testimonial");
+    let tIndex = 0;
+    setInterval(() => {
+      testimonials[tIndex].classList.remove("active");
+      tIndex = (tIndex + 1) % testimonials.length;
+      testimonials[tIndex].classList.add("active");
+    }, 4000);
+  </script>
+
+</body>
+</html>
+

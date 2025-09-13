@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecorHub - Your Cart</title>
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body {line-height:1.6; background: linear-gradient(to right, #0d1b2a, #1b263b); color:#fff;}
+
+    /* ====== NAVBAR ====== */
+    nav {
+      display:flex;justify-content:center;align-items:center;
+      background:#0d1b2a;color:white;height:70px;padding:0 40px;
+      position:sticky;top:0;z-index:1000;
+    }
+    nav .logo {position:absolute;left:20px;font-size:22px;font-weight:bold;color:#f4a261;}
+    nav ul {display:flex;list-style:none;}
+    nav ul li {margin:0 15px;}
+    nav ul li a {color:white;text-decoration:none;font-size:16px;}
+    nav ul li a:hover,nav ul li a.active {color:#f4a261;}
+    nav .actions {position:absolute;right:20px;display:flex;align-items:center;gap:15px;}
+    nav button {
+      background:#f4a261;border:none;padding:8px 16px;color:white;
+      border-radius:5px;cursor:pointer;font-size:14px;transition:0.3s;
+    }
+    nav button:hover {background:#e76f51; transform:scale(1.05);}
+    .cart-count {
+      background:red;color:white;font-size:12px;border-radius:50%;padding:2px 6px;
+      position:relative;top:-10px;right:10px;
+    }
+
+    /* ====== HEADER ====== */
+    header {
+      background: url("vvvvimage.png") no-repeat center center/cover;
+      text-align:center;
+      padding:100px 20px;
+      position:relative;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+    }
+    header::after {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(13,27,42,0.85), rgba(244,162,97,0.6));
+      backdrop-filter:blur(4px);
+    }
+    header h1, header p {position:relative; z-index:1;}
+    header h1 {
+      font-size:48px;margin-bottom:15px;
+      color:#f4a261;text-shadow:2px 2px 8px rgba(0,0,0,0.6);
+    }
+    header p {
+      font-size:20px;color:#fff;max-width:600px;margin:auto;
+      text-shadow:1px 1px 6px rgba(0,0,0,0.4);
+    }
+
+    /* ====== CART ====== */
+    .cart-container {
+      width:85%;margin:40px auto;padding:25px;
+      background:rgba(255,255,255,0.08);
+      border-radius:12px;
+      backdrop-filter:blur(12px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.4);
+      border:1px solid rgba(244,162,97,0.4);
+      color:#fff;
+    }
+    table {width:100%;border-collapse:collapse;}
+    th,td {padding:14px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.2);}
+    th {background:#f4a261;color:white;}
+    td {color:#eee;}
+    td button {
+      background:#e63946;color:white;border:none;padding:6px 14px;
+      border-radius:6px;cursor:pointer;transition:0.3s;
+    }
+    td button:hover {background:#b5171a; transform:scale(1.05);}
+
+    .total {text-align:right;font-size:22px;font-weight:bold;margin-top:20px;color:#f4a261;}
+    .checkout-btn {
+      display:block;margin-left:auto;margin-top:25px;
+      background:#2a9d8f;color:white;padding:14px 22px;border:none;
+      border-radius:8px;cursor:pointer;font-size:18px;transition:0.3s;
+    }
+    .checkout-btn:hover {background:#21867a; transform:scale(1.05);}
+
+    /* ====== FOOTER ====== */
+    footer {background:#0d1b2a;color:white;text-align:center;padding:20px;margin-top:50px;}
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav>
+    <div class="logo">DecorHub</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="browse.html">Browse</a></li>
+      <li><a href="vendors.html">Vendors</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+      <li><a href="cart.html" class="active">Cart</a></li>
+    </ul>
+    <div class="actions">
+      <span id="cartIcon">🛒 <span class="cart-count" id="cartCount">0</span></span>
+      <a href="signin.html"><button id="signinBtn">Sign In</button></a>
+    </div>
+  </nav>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <h1>Your Rental Cart</h1>
+    <p>Review your selected items before checkout</p>
+  </header>
+
+  <!-- ====== CART CONTENT ====== -->
+  <div class="cart-container">
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price (₹/month)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="total" id="totalAmount">Total: ₹0</div>
+    <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <p>© 2025 DecorHub. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ====== JS ====== -->
+  <script>
+    const signinBtn = document.getElementById("signinBtn");
+    const cartCount = document.getElementById("cartCount");
+    const cartTableBody = document.querySelector("#cartTable tbody");
+    const totalAmount = document.getElementById("totalAmount");
+
+    // Restore data
+    let user = localStorage.getItem("decorUser") || null;
+    let cart = JSON.parse(localStorage.getItem("decorCart")) || [];
+
+    // Update UI
+    if(user){ signinBtn.textContent = user; }
+    cartCount.textContent = cart.length;
+
+    // Render cart
+    function renderCart(){
+      cartTableBody.innerHTML = "";
+      let total = 0;
+
+      if(cart.length === 0){
+        cartTableBody.innerHTML = "<tr><td colspan='3'>Your cart is empty</td></tr>";
+      } else {
+        cart.forEach((item,index)=>{
+          total += parseInt(item.price);
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${item.item}</td>
+            <td>₹${item.price}</td>
+            <td><button onclick="removeItem(${index})">Remove</button></td>
+          `;
+          cartTableBody.appendChild(row);
+        });
+      }
+      totalAmount.textContent = "Total: ₹" + total;
+      cartCount.textContent = cart.length;
+    }
+
+    // Remove item
+    function removeItem(index){
+      cart.splice(index,1);
+      localStorage.setItem("decorCart", JSON.stringify(cart));
+      renderCart();
+    }
+    window.removeItem = removeItem;
+
+    // Checkout
+    document.getElementById("checkoutBtn").addEventListener("click", ()=>{
+      if(cart.length === 0){
+        alert("Your cart is empty!");
+      } else {
+        alert("✅ Proceeding to checkout...");
+        // future: redirect to payment page
+      }
+    });
+
+    renderCart();
+  </script>
+
+</body>
+</html>
